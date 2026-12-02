@@ -1,0 +1,11 @@
+{
+  "name": "swash",
+  "private": true,
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "dev": "pnpm --filter docs dev",
+    "build": "pnpm --filter docs build",
+    "start": "pnpm --filter docs start",
+    "typecheck": "pnpm --filter docs typecheck"
+  }
+}

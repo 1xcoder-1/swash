@@ -1,0 +1,11 @@
+node_modules/
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+.env*.local
+*.tgz
+.cloud-attachments/
+.freebuff/
+.tmp-rb/
+apps/docs/tsconfig.tsbuildinfo
