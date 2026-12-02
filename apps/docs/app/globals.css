@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Goeist";
+  src: url("/fonts/Goeist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goeist";
+  src: url("/fonts/Goeist-Italic-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goeist Mono";
+  src: url("/fonts/GoeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goeist Serif";
+  src: url("/fonts/GoeistSerif-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #f8f7f4;
+  --foreground: #121314;
+  --muted: #f2f0eb;
+  --muted-foreground: #5c5b56;
+  --border: #dcd9d2;
+  --card: #f2f0eb;
+  --card-foreground: #121314;
+  --popover: #f8f7f4;
+  --primary: #121314;
+  --primary-foreground: #f8f7f4;
+  --brand: #2f5bf0;
+  --ring: #a3a3a3;
+  --chrome: color-mix(in oklab, #121314 3%, #f8f7f4);
+  --pressed-bg: rgb(0 0 0 / 0.055);
+  --pressed-shadow: inset 0 1px 2px rgb(0 0 0 / 0.1), inset 0 0 0 1px rgb(0 0 0 / 0.035), 0 1px 0 rgb(255 255 255 / 0.7);
+  --shadow-soft: 0 1px 2px #0a0a140f, 0 10px 30px -12px #0a0a1424;
+  --shadow-float: 0 1px 2px #0a0a1414, 0 18px 40px -16px #0a0a144d;
+  --shadow-card: 0 1px 2px #0a0a140f, 0 12px 32px -14px #0a0a1438;
+  --shadow-pop: 0 1px 2px #0a0a1414, 0 24px 60px -20px #0a0a1459;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #121314;
+  --foreground: #f2f0eb;
+  --muted: #1e2022;
+  --muted-foreground: #9a958a;
+  --border: color-mix(in oklab, #f8f7f4 12%, transparent);
+  --card: #1e2022;
+  --card-foreground: #f2f0eb;
+  --popover: #1e2022;
+  --primary: #f2f0eb;
+  --primary-foreground: #121314;
+  --brand: #6b8cff;
+  --ring: #6b6b73;
+  --chrome: color-mix(in oklab, #f2f0eb 3%, #121314);
+  --pressed-bg: rgb(0 0 0 / 0.3);
+  --pressed-shadow: inset 0 1px 3px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(0 0 0 / 0.3), 0 1px 0 rgb(255 255 255 / 0.05);
+  --shadow-soft: 0 1px 2px #00000080, 0 10px 30px -12px #000c;
+  --shadow-float: 0 1px 2px #0009, 0 18px 40px -16px #000000e6;
+  --shadow-card: 0 1px 2px #00000080, 0 12px 32px -14px #000c;
+  --shadow-pop: 0 1px 2px #0009, 0 24px 60px -20px #000000e6;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-ring: var(--ring);
+  --color-chrome: var(--chrome);
+
+  --font-sans: "Goeist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Goeist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Goeist Serif", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-float: var(--shadow-float);
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+
+  --animate-caret: caret 1.05s steps(1) infinite;
+  --animate-guide: guide 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-draw: draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-mark: mark 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  --animate-settle: settle 0.7s ease forwards;
+  --animate-flood: flood 0.5s ease forwards;
+  --animate-letter: letter 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-turn: turn 40s linear infinite;
+  --animate-drift: drift 26s ease-in-out infinite alternate;
+  --animate-spin-slow: turn 18s linear infinite alternate;
+}
+
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes glyph-in {
+  from {
+    opacity: 0;
+    filter: blur(0.06em);
+    transform: translate3d(var(--gx, 0), var(--gy, 0), 0) scale(var(--gs, 1));
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes glyph-out {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    filter: blur(0.06em);
+    transform: translate3d(var(--gx, 0), var(--gy, 0), 0) scale(var(--gs, 1));
+  }
+}
+
+@keyframes guide {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  8%,
+  68% {
+    opacity: 0.35;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  10%,
+  68% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes settle {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes liquid-out {
+  0% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes liquid-in {
+  0% {
+    opacity: 0.12;
+  }
+  55% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes liquid-stretch {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.14, 0.97);
+  }
+}
+
+@keyframes flood {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes letter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(2%, 2%, 0) scale(1.1);
+  }
+}
+
+@keyframes line-shadow-up {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100% -100%;
+  }
+}
+
+@keyframes line-shadow-down {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -100% 100%;
+  }
+}
+
+@keyframes line-shadow-left {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -100% -100%;
+  }
+}
+
+@keyframes line-shadow-right {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+.line-shadow::after {
+  background-image: linear-gradient(
+    45deg,
+    transparent 45%,
+    var(--shadow-color) 45%,
+    var(--shadow-color) 55%,
+    transparent 0
+  );
+  background-size: 0.06em 0.06em;
+  white-space: nowrap;
+  animation: var(--line-shadow-animation, line-shadow-up 15s linear infinite);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-brand/20;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring/60;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility dotted-field {
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
